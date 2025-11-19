@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мой Дневник</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            color: white;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        /* Стили для формы создания */
+        .form-card {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .form-title {
+            font-size: 1.3em;
+            color: #667eea;
+            margin-bottom: 20px;
+        }
+        
+        input[type="text"], textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 5px;
+            font-size: 1em;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+        
+        input[type="text"]:focus, textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 5px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        button:hover {
+            background: #5568d3;
+        }
+        
+        /* Стили для записей */
+        .entry-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .entry-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+        
+        .entry-title {
+            font-size: 1.5em;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        
+        .entry-content {
+            color: #333;
+            line-height: 1.6;
+            margin-bottom: 10px;
+            white-space: pre-wrap;
+        }
+        
+        .entry-date {
+            color: #888;
+            font-size: 0.9em;
+            margin-bottom: 15px;
+        }
+        
+        /* Стили для кнопки удаления */
+        .delete-btn {
+            background: #ff4757;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 5px;
+            font-size: 0.9em;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .delete-btn:hover {
+            background: #e84118;
+        }
+        
+        /* Сообщение если нет записей */
+        .no-entries {
+            background: white;
+            border-radius: 10px;
+            padding: 40px;
+            text-align: center;
+            color: #888;
+            font-size: 1.1em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📔 Мой Дневник</h1>
+        
+        <!-- Форма для создания новой записи -->
+        <div class="form-card">
+            <h2 class="form-title">✍️ Новая запись</h2>
+            <form action="/create" method="POST">
+                <input type="text" name="title" placeholder="Заголовок" required>
+                <textarea name="content" placeholder="Что произошло сегодня?" required></textarea>
+                <button type="submit">Добавить запись</button>
+            </form>
+        </div>
+        
+        <!-- Список записей -->
+        {{if .}}
+            {{range .}}
+            <div class="entry-card">
+                <h2 class="entry-title">{{.Title}}</h2>
+                <p class="entry-content">{{.Content}}</p>
+                <p class="entry-date">📅 {{.CreatedAt.Format "02.01.2006 15:04"}}</p>
+                
+                <!-- Форма удаления -->
+                <form action="/delete" method="POST" style="margin-top: 15px;">
+                    <input type="hidden" name="id" value="{{.ID}}">
+                    <button type="submit" class="delete-btn" onclick="return confirm('Точно удалить эту запись?')">
+                        🗑️ Удалить
+                    </button>
+                </form>
+            </div>
+            {{end}}
+        {{else}}
+            <div class="no-entries">
+                <p>📝 Пока нет записей. Создай свою первую запись выше!</p>
+            </div>
+        {{end}}
+    </div>
+</body>
+</html>
